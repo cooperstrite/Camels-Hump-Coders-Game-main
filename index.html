@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#163e31">
+  <meta name="description" content="Climb Camel’s Hump with the Camel’s Hump Coders robot. An illustrated 3D adventure set in Huntington, Vermont.">
+  <title>Summit Quest · Camel’s Hump Coders</title>
+  <link rel="icon" href="assets/bot.svg">
+  <link rel="preload" href="assets/lilita-one.woff2" as="font" crossorigin>
+  <link rel="preload" href="assets/nunito.woff2" as="font" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <canvas id="game" aria-label="The 3D mountain trail"></canvas>
+    <section id="home" aria-label="Summit Quest main menu">
+      <picture class="landscape">
+        <source media="(max-aspect-ratio: 9/10)" srcset="assets/meadow-tall.webp">
+        <img src="assets/meadow.webp" alt="The Camel’s Hump Coders robot and a fox sit in the wildflowers above Huntington." fetchpriority="high">
+      </picture>
+      <div id="fireflies" aria-hidden="true"></div>
+      <div class="titlewrap">
+        <h1 aria-label="Camel’s Hump Coders — Summit Quest">
+          <svg class="lettering" viewBox="0 0 600 338" aria-hidden="true">
+            <defs>
+              <path id="brandArc" d="M82 68 Q300 -7 518 68"/>
+              <linearGradient id="cream" x2="0" y2="1">
+                <stop stop-color="#fffde8"/><stop offset=".85" stop-color="#fff1c5"/><stop offset="1" stop-color="#f6da93"/>
+              </linearGradient>
+              <linearGradient id="yellow" x2=".07" y2="1">
+                <stop stop-color="#ffe569"/><stop offset=".6" stop-color="#ffcb2f"/><stop offset="1" stop-color="#f9a519"/>
+              </linearGradient>
+              <path id="spark" d="M0 -22Q4 -4 16 0Q4 3 0 22Q-4 4 -16 0Q-4 -5 0 -22Z"/>
+              <g id="sprig" fill="#143e30"><path d="M9 47q20 -8 53 10Q25 51 9 47M11 61q11-8 47 1Q24 69 11 61M24 28q17 1 40 24Q36 43 24 28"/></g>
+            </defs>
+            <use href="#sprig" x="18" y="7"/><use href="#sprig" transform="translate(582 7) scale(-1 1)"/>
+            <text class="brand"><textPath href="#brandArc" startOffset="50%" text-anchor="middle">CAMEL’S HUMP CODERS</textPath></text>
+            <g id="headline"></g>
+            <g fill="#ffdf52" stroke="#123b2d" stroke-width="5" stroke-linejoin="round">
+              <use href="#spark" transform="translate(49 240) rotate(-9) scale(1.24)"/>
+              <use href="#spark" transform="translate(76 292) scale(.62)" fill="#fff2b4"/>
+              <use href="#spark" transform="translate(542 252) rotate(8) scale(1.18)"/>
+              <use href="#spark" transform="translate(573 216) scale(.55)" fill="#fff2b4"/>
+            </g>
+          </svg>
+        </h1>
+        <nav class="modes" aria-label="Choose a mode">
+          <button class="pill gold" id="adventure"><i data-icon="play"></i><span>Start Adventure</span></button>
+          <button class="pill" id="free"><i data-icon="compass"></i><span>Free Play</span></button>
+          <button class="info" id="instructions"><i data-icon="gamepad"></i>How to Play</button>
+        </nav>
+      </div>
+      <div class="place"><i data-icon="pin"></i>Huntington, Vermont</div>
+    </section>
+    <div id="hud" hidden>
+      <div id="power"><div><strong id="percent">Battery</strong><span id="range"></span></div><div class="gauge"><b id="charge"></b></div><div id="vitals"></div></div>
+      <div id="labels" aria-hidden="true"><span></span><span></span><span></span></div>
+      <button class="circle" id="craft" title="Build (B)" aria-label="Build"><i data-icon="build"></i></button>
+      <button id="ride" hidden><i data-icon="rover"></i><span>Drive</span></button>
+      <button id="guide" class="circle" aria-label="Trail journal" title="Trail journal (M)"><i data-icon="book"></i></button>
+      <div id="goal"></div>
+      <div id="notice" role="status"></div>
+      <div id="prompt"></div>
+      <div id="pad"><div id="stick"></div></div>
+      <div id="actions"></div>
+    </div>
+    <div id="movie" hidden>
+      <div id="caption" aria-live="polite"></div>
+      <button class="info" id="skip">Skip intro<i data-icon="skip"></i></button>
+    </div>
+    <section id="cast" hidden aria-label="Meet the crew">
+      <button class="circle" id="leave" aria-label="Close character viewer"><i data-icon="close"></i></button>
+      <div class="characters">
+        <button class="circle" id="prev" aria-label="Previous character"><i data-icon="chevron"></i></button>
+        <div aria-live="polite"><strong id="name"></strong><small id="description"></small></div>
+        <button class="circle" id="next" aria-label="Next character"><i data-icon="chevron"></i></button>
+      </div>
+    </section>
+    <div id="tools">
+      <button id="sound" class="circle" title="Sound" aria-label="Mute sound"><i data-icon="sound"></i></button>
+      <button id="full" class="circle" title="Full screen" aria-label="Full screen"><i data-icon="expand"></i></button>
+      <button id="pause" class="circle" title="Pause (Esc)" aria-label="Pause" hidden><i data-icon="pause"></i></button>
+    </div>
+    <div id="loading" hidden><img alt="" src="assets/bot.svg">Getting the trail ready…</div>
+    <dialog id="modal" aria-labelledby="panelTitle"><div id="panel"></div></dialog>
+  </main>
+  <script type="module" src="src/menu.js"></script>
+</body>
+</html>
